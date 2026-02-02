@@ -120,9 +120,9 @@ ip route
 ## 6. Static IP Configuration (Recommended for Servers)
 
 Example:
-- IP: `192.168.1.21/24`
+- IP: `192.168.1.2/24`
 - Gateway: `192.168.1.1`
-- DNS: `192.168.1.1`, `8.8.8.8`
+- DNS: `1.1.1.1`, `8.8.8.8`
 
 ### Create static connection
 
@@ -132,9 +132,9 @@ sudo nmcli con add \
   ifname eno1 \
   con-name eno1-static \
   ipv4.method manual \
-  ipv4.addresses 192.168.1.21/24 \
+  ipv4.addresses 192.168.1.2/24 \
   ipv4.gateway 192.168.1.1 \
-  ipv4.dns "192.168.1.1 8.8.8.8" \
+  ipv4.dns "1.1.1.1 8.8.8.8" \
   ipv6.method ignore
 ```
 
@@ -180,7 +180,7 @@ ip route
 ### Test connectivity
 
 ```bash
-ping -c 3 192.168.1.1
+ping -c 3 1.1.1.1
 ping -c 3 8.8.8.8
 ping -c 3 google.com
 ```
@@ -221,7 +221,7 @@ Reconnect and accept the new key.
 
 ## 11. What *Not* To Do
 
-❌ `ifconfig eno1 192.168.1.21`
+❌ `ifconfig eno1 192.168.1.2`
 ❌ `ip addr add` for permanent config
 ❌ Editing `/etc/network/interfaces`
 ❌ Mixing netplan + NetworkManager
